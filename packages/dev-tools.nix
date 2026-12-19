@@ -1,47 +1,28 @@
 { pkgs, ... }:
 let
-  inherit (pkgs)
-    git
-    gh
-    ripgrep
-    fd
-    fzf
-    bat
-    eza
-    delta
-    jq
-    htop
-    btop
-    tmux
-    lazygit
-    zoxide
-    curl
-    wget
-    unzip
-    starship
-    ;
+  names = [
+    "git"
+    "gh"
+    "ripgrep"
+    "fd"
+    "fzf"
+    "bat"
+    "eza"
+    "delta"
+    "jq"
+    "htop"
+    "btop"
+    "tmux"
+    "lazygit"
+    "zoxide"
+    "curl"
+    "wget"
+    "unzip"
+    "starship"
+  ];
+  packages = pkgs.lib.genAttrs names (name: pkgs.${name});
 in
 {
-  packages = {
-    inherit
-      git
-      gh
-      ripgrep
-      fd
-      fzf
-      bat
-      eza
-      delta
-      jq
-      htop
-      btop
-      tmux
-      lazygit
-      zoxide
-      curl
-      wget
-      unzip
-      starship
-      ;
-  };
+  inherit packages;
+  homePackages = map (name: packages.${name}) names;
 }

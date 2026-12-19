@@ -14,25 +14,6 @@ in
   };
 
   config = mkIf cfg.enable {
-    home.packages = with pkgs; [
-      git
-      gh
-      ripgrep
-      fd
-      fzf
-      bat
-      eza
-      delta
-      jq
-      htop
-      btop
-      tmux
-      lazygit
-      zoxide
-      curl
-      wget
-      unzip
-      starship
-    ];
+    home.packages = (import ../../packages/dev-tools.nix { inherit pkgs; }).homePackages;
   };
 }
